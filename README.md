@@ -8,8 +8,8 @@
 >   (one redraw per batch of events, max ~80/s), only changed rows are re-uploaded to the X server, the
 >   preview is cached, and monitor/compositor info is cached instead of being queried (two blocking X
 >   round-trips) on every slider tick. Text drawing no longer clones glyph bitmaps.
-> * **Hex colour fields** (`#rrggbb`, 3-digit shorthand ok) next to every colour swatch, plus a new
->   **Tray icon color** setting (also recolours the settings window / taskbar icon).
+> * **Hex color fields** (`#rrggbb`, 3-digit shorthand ok) next to every color swatch, plus a new
+>   **Tray icon color** setting (also recolors the settings window / taskbar icon).
 > * **Hide while mouse held** toggle (left / right / any button). Implemented with XInput2 raw button
 >   events, subscribed only while the toggle is on; hiding just empties the window's shape (instant, no remap).
 > * Config: `~/.config/fullscreen-crosshair-v2/config.json` (v1's file is never modified).
@@ -43,7 +43,7 @@ turns into plain X11 requests. This port makes the same requests directly:
 | Python / Qt | what Qt does on X11 | crosshair-rs |
 |---|---|---|
 | `Qt.X11BypassWindowManagerHint` | `override_redirect=1` -> the WM never manages/reparents/fullscreens the window, so a WM-managed fullscreen game cannot "cover" it by policy | `CreateWindow(override_redirect=1)` (`overlay.rs`) |
-| `Qt.WindowStaysOnTop` | `_NET_WM_STATE_ABOVE` (only honoured for managed windows) | sets `_NET_WM_STATE` = ABOVE + SKIP_TASKBAR + SKIP_PAGER + STICKY and `_NET_WM_WINDOW_TYPE_UTILITY` too (harmless for override-redirect) |
+| `Qt.WindowStaysOnTop` | `_NET_WM_STATE_ABOVE` (only honored for managed windows) | sets `_NET_WM_STATE` = ABOVE + SKIP_TASKBAR + SKIP_PAGER + STICKY and `_NET_WM_WINDOW_TYPE_UTILITY` too (harmless for override-redirect) |
 | `Qt.Tool`, `Qt.FramelessWindowHint` | no decorations, no taskbar entry | no decorations by construction; skip hints above |
 | `Qt.WindowTransparentForInput` | empty XShape *input* region -> clicks fall through | `XShapeCombineRectangles(ShapeInput, [])` |
 | `Qt.WindowDoesNotAcceptFocus` | `WM_HINTS.input=False` | same |
@@ -90,7 +90,7 @@ X11 widget set: an egui/eframe UI would have cost several MB plus libGL/xkbcommo
 
 ## Tested (Xvfb :77, 1280x720; no GPU, no real game)
 
-window creation + properties, empty input shape, shaped (no compositor) rendering, live switch to 32-bit ARGB
+Window creation + properties, empty input shape, shaped (no compositor) rendering, live switch to 32-bit ARGB
 when picom starts and back when it stops, opacity under picom, 1500 ms raise above another window, overlay above a
 `_NET_WM_STATE_FULLSCREEN` window under openbox, XEmbed docking, tray left/right click + menu, settings window
 (light/dark, sliders, steppers, checkboxes, style buttons, reset, close), hotkey capture, hotkey toggle incl.
