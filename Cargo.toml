@@ -1,0 +1,18 @@
+[package]
+name = "crosshair-rs-v2"
+version = "0.2.0"
+edition = "2021"
+description = "Tiny click-through always-on-top crosshair overlay for X11 (Rust port of fullscreen-crosshair)"
+license = "MIT"
+
+[dependencies]
+x11rb = { version = "0.13", default-features = false, features = ["shape", "randr", "xinput"] }
+rustix = { version = "0.38", default-features = false, features = ["event", "std"] }
+fontdue = { version = "=0.9.2", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Crosshair (Rust v2)
+Comment=Click-through always-on-top crosshair overlay
+Exec=crosshair-rs-v2
+Icon=crosshair-rs-v2
+StartupWMClass=crosshair-rs-v2
+Categories=Utility;Game;
+Terminal=false
